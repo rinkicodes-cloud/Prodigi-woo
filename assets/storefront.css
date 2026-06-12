@@ -1,0 +1,294 @@
+/* Prodigi art-print product page restyle.
+   Everything is scoped under body.prodigi-art-page so it never touches other
+   WooCommerce pages or Thrive-built content. Visual only. */
+
+/* ----------------------------------------------------------------- layout */
+
+/* Grid is used (not float/flex) so the theme's child widths can't fight it and
+   the content tabs stay full-width on their own row. */
+body.prodigi-art-page div.product {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	column-gap: 40px;
+	row-gap: 30px;
+	align-items: start;
+}
+body.prodigi-art-page div.product > .woocommerce-product-gallery {
+	grid-column: 1;
+	width: auto !important;
+	margin: 0 !important;
+	float: none !important;
+	/* row-reverse puts the thumbnail list (last in DOM) on the LEFT, image right. */
+	display: flex !important;
+	flex-direction: row-reverse !important;
+	align-items: flex-start;
+	gap: 14px;
+}
+body.prodigi-art-page div.product > .summary.entry-summary {
+	grid-column: 2;
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	background: #f4f4f2;
+	border-radius: 10px;
+	padding: 24px 26px 0;
+	overflow: hidden; /* let the dark bar bleed to the rounded edges */
+}
+/* Anything else inside .product (tabs, related, upsells) spans the full row. */
+body.prodigi-art-page div.product > .woocommerce-tabs,
+body.prodigi-art-page div.product > .related,
+body.prodigi-art-page div.product > .upsells,
+body.prodigi-art-page div.product > .product_meta {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+	body.prodigi-art-page div.product {
+		grid-template-columns: 1fr;
+	}
+	body.prodigi-art-page div.product > .summary.entry-summary { grid-column: 1; }
+}
+
+/* Main image takes the remaining width; thumbnails become a vertical column to
+   its left (reference layout). */
+.prodigi-art-page .woocommerce-product-gallery__wrapper {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0 !important;
+}
+.prodigi-art-page .woocommerce-product-gallery .flex-control-thumbs {
+	position: static !important; /* flexslider sets this absolute — pull it into flow */
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 74px;
+	flex: 0 0 74px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.prodigi-art-page .woocommerce-product-gallery .flex-control-thumbs li {
+	width: 74px !important;
+	margin: 0 !important;
+	float: none !important;
+}
+.prodigi-art-page .woocommerce-product-gallery .flex-control-thumbs img {
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+	opacity: 0.55;
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+}
+.prodigi-art-page .woocommerce-product-gallery .flex-control-thumbs img:hover,
+.prodigi-art-page .woocommerce-product-gallery .flex-control-thumbs img.flex-active {
+	opacity: 1;
+}
+
+/* Hide WooCommerce's zoom trigger icon which can overlap the bigger image. */
+.prodigi-art-page .woocommerce-product-gallery__trigger { z-index: 5; }
+
+/* ------------------------------------------------------------------- tabs */
+
+.prodigi-art-tabs {
+	display: flex;
+	gap: 4px;
+	margin: -24px -26px 20px;
+	border-radius: 10px 10px 0 0;
+	overflow: hidden;
+}
+.prodigi-art-tab {
+	flex: 1 1 50%;
+	text-align: center;
+	padding: 16px 10px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #6b6b6b;
+	background: #e4e4e1;
+	text-decoration: none;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+.prodigi-art-tab:hover { color: #1a1a1a; }
+.prodigi-art-tab.is-active {
+	background: #f4f4f2;
+	color: #1a1a1a;
+	cursor: default;
+}
+
+/* --------------------------------------------------------- title + artist */
+
+.prodigi-art-page .summary .product_title {
+	font-size: 26px;
+	line-height: 1.2;
+	margin: 0 0 6px;
+	padding: 0;
+}
+.prodigi-art-artist {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 18px;
+}
+.prodigi-art-artist-name {
+	color: #c0451b;
+	font-weight: 600;
+	font-size: 15px;
+}
+.prodigi-art-artist-loc {
+	color: #555;
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------- variations */
+
+.prodigi-art-page .variations {
+	width: 100%;
+	margin: 0 0 8px;
+	border: 0;
+}
+.prodigi-art-page .variations tr {
+	display: block;
+	margin-bottom: 14px;
+}
+.prodigi-art-page .variations th,
+.prodigi-art-page .variations td {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	text-align: left;
+}
+.prodigi-art-page .variations th.label label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #333;
+	margin: 0 0 6px;
+	display: block;
+}
+.prodigi-art-page .variations td.value select {
+	width: 100%;
+	height: 46px;
+	padding: 0 12px;
+	border: 1px solid #cfcfcc;
+	border-radius: 6px;
+	background-color: #fff;
+	font-size: 15px;
+}
+.prodigi-art-page .woocommerce-variation-add-to-cart .reset_variations {
+	font-size: 12px;
+}
+
+/* Tighten the vertical gaps the theme adds around the price, labels, and selects. */
+body.prodigi-art-page .summary > .price { margin: 4px 0 12px !important; }
+body.prodigi-art-page .summary .variations { margin: 0 !important; }
+body.prodigi-art-page .summary .variations tr { margin: 0 0 10px !important; }
+body.prodigi-art-page .summary .variations th.label label {
+	margin: 0 0 4px !important;
+	line-height: 1.2 !important;
+}
+body.prodigi-art-page .summary .variations td.value,
+body.prodigi-art-page .summary .variations td.value select { margin: 0 !important; }
+body.prodigi-art-page .summary .single_variation_wrap { margin-top: 12px !important; }
+
+/* ------------------------------------------------------- price + buy bar */
+
+/* Headline "from" range price on the light card (WooCommerce prio-10 price). */
+.prodigi-art-page .summary > .price {
+	font-size: 22px;
+	font-weight: 700;
+	color: #1a1a1a;
+	margin: 4px 0 18px;
+}
+.prodigi-art-page .summary > .price del { opacity: 0.5; font-weight: 400; }
+.prodigi-art-page .summary > .price ins { text-decoration: none; }
+
+/* The variation wrap (selected price + qty + Add-to-Cart) becomes the dark bar.
+   It bleeds to the card edges via negative margins. Dropdowns stay on the light
+   card above it. Only this WooCommerce element is styled — no third-party hooks. */
+.prodigi-art-page .single_variation_wrap {
+	margin: 18px -26px 0;
+	padding: 18px 26px;
+	background: #2b2b2b;
+	border-radius: 0 0 10px 10px;
+}
+.prodigi-art-page .single_variation_wrap .woocommerce-variation-price .price,
+.prodigi-art-page .single_variation_wrap .price {
+	color: #fff;
+	font-size: 24px;
+	font-weight: 700;
+	margin: 0 0 12px;
+	display: block;
+}
+.prodigi-art-page .single_variation_wrap .woocommerce-variation-availability { color: #ddd; }
+.prodigi-art-page .single_variation_wrap .woocommerce-variation-description p { color: #cfcfcf; }
+
+.prodigi-art-page .woocommerce-variation-add-to-cart {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.prodigi-art-page .woocommerce-variation-add-to-cart .quantity input.qty {
+	height: 48px;
+	width: 64px;
+	border: 0;
+	border-radius: 6px;
+	text-align: center;
+	font-size: 16px;
+}
+.prodigi-art-page .single_variation_wrap button.single_add_to_cart_button {
+	background: #e8521e;
+	color: #fff;
+	border: 0;
+	border-radius: 6px;
+	padding: 0 30px;
+	height: 48px;
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: none;
+	white-space: nowrap;
+	flex: 1 1 auto;
+}
+.prodigi-art-page .single_variation_wrap button.single_add_to_cart_button:hover {
+	background: #cf4416;
+}
+
+/* ----------------------------------------------------------- content tabs */
+
+.prodigi-art-page .woocommerce-tabs ul.tabs {
+	padding: 0;
+	margin: 40px 0 0;
+	border-bottom: 1px solid #e0e0dd;
+	display: flex;
+	gap: 28px;
+}
+.prodigi-art-page .woocommerce-tabs ul.tabs::before { display: none; }
+.prodigi-art-page .woocommerce-tabs ul.tabs li {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	padding: 0 0 12px;
+	margin: 0;
+}
+.prodigi-art-page .woocommerce-tabs ul.tabs li::before,
+.prodigi-art-page .woocommerce-tabs ul.tabs li::after { display: none; }
+.prodigi-art-page .woocommerce-tabs ul.tabs li a {
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+	font-size: 14px;
+	color: #777;
+	padding: 0;
+}
+.prodigi-art-page .woocommerce-tabs ul.tabs li.active a { color: #1a1a1a; }
+.prodigi-art-page .woocommerce-tabs ul.tabs li.active {
+	border-bottom: 2px solid #1a1a1a;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 768px) {
+	body.prodigi-art-page div.product { gap: 24px; }
+	.prodigi-art-page .single_variation_wrap button.single_add_to_cart_button { width: 100%; }
+}

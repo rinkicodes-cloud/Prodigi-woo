@@ -1,0 +1,164 @@
+/* Prodigi fields use native WooCommerce .form-field layout. These rules only
+   add status colours + small touches — no layout overrides. */
+
+.prodigi-heading strong {
+	font-size: 13px;
+	color: #4b2ec7;
+}
+
+.prodigi-validate-result.ok { color: #1a7f37; font-weight: 600; }
+.prodigi-validate-result.error { color: #b32d2e; font-weight: 600; }
+
+.prodigi-upload-status { margin-left: 6px; color: #757a7f; }
+
+.prodigi-asset-current { color: #8a8f94; font-style: italic; }
+.prodigi-asset-current.is-set { color: #1a7f37; font-style: normal; font-weight: 600; }
+
+.prodigi-asset-field .prodigi-asset-file { max-width: 220px; }
+
+/* WooCommerce gives p.form-field a left padding (~162px) so the floated label
+   (margin-left:-150px) sits inside the panel. A div.form-field doesn't inherit
+   that padding, so its label escapes to the far left. Re-apply it to our div
+   wrappers (frame defaults, variant validate) — except full-width variation rows. */
+.prodigi-options:not(.prodigi-options--variation) div.form-field {
+	padding: 5px 20px 5px 162px;
+}
+
+/* WooCommerce floats the .form-field label ~150px wide and puts the control
+   beside it. Force every Prodigi help text onto its own line, cleared below the
+   control and aligned under it (not wrapping beside the dropdown). */
+.prodigi-options .form-field .description,
+.prodigi-frame-defaults .description {
+	display: block;
+	clear: both;
+	float: none;
+	width: 100%;
+	max-width: 480px;
+	margin: 6px 0 0 0;
+	color: #757a7f;
+	font-style: italic;
+}
+
+/* Result text after the Load/Build buttons sits inline, then everything below
+   it clears onto its own line. */
+.prodigi-validate-result { display: inline-block; margin-left: 8px; }
+
+/* Attribute / paper-type option dropdowns (under Load frame options). Indent to
+   line up under the control column, and lay each row out as label + select. */
+.prodigi-attr-options {
+	clear: both;
+	margin: 10px 0 0 0;
+}
+.prodigi-attr-hint { font-size: 12px; color: #757a7f; margin-bottom: 6px; }
+.prodigi-attr-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+.prodigi-attr-name {
+	font-weight: 600;
+	min-width: 110px;
+	text-transform: capitalize;
+}
+.prodigi-attr-select { min-width: 220px; }
+
+/* Variation wizard modal */
+.prodigi-wizard-modal { position: fixed; inset: 0; z-index: 100000; }
+/* Defensive: neutralise WooCommerce options-panel label styles inside the modal. */
+.prodigi-wizard-modal label,
+.prodigi-wizard-modal .pw-chk {
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.prodigi-wizard-modal .pw-chk { display: inline-flex !important; }
+/* Spacing between inline framing/colour checkboxes (grid uses its own gap). */
+.prodigi-wizard-modal .pw-section > .pw-chk { margin-right: 18px !important; }
+.pw-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.55); }
+.pw-dialog {
+	position: relative;
+	max-width: 680px;
+	margin: 5vh auto;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.pw-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 20px;
+	border-bottom: 1px solid #e2e4e7;
+}
+.pw-head h2 { margin: 0; font-size: 16px; }
+.pw-close {
+	border: 0; background: none; font-size: 24px; line-height: 1;
+	cursor: pointer; color: #777;
+}
+.pw-body { padding: 16px 20px; overflow: auto; }
+.pw-section { margin-bottom: 20px; }
+.pw-section h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #555; }
+.pw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 12px; }
+.pw-chk { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
+.pw-all { font-weight: 600; margin-bottom: 8px; }
+.pw-colors { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pw-muted { color: #777; font-size: 12px; }
+.pw-error { color: #b32d2e; font-weight: 600; }
+.pw-foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 20px;
+	border-top: 1px solid #e2e4e7;
+}
+.pw-foot .pw-status { flex: 1; font-size: 13px; }
+.pw-foot .pw-status.pw-error { color: #b32d2e; }
+.pw-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.pw-table td { padding: 4px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+.pw-table tr.pw-ok td:first-child { color: #1a7f37; font-weight: 700; }
+.pw-table tr.pw-bad td:first-child { color: #b32d2e; font-weight: 700; }
+.pw-table code { background: #f6f7f7; padding: 1px 5px; border-radius: 3px; }
+
+/* Settings page */
+.prodigi-settings code {
+	padding: 6px 10px;
+	background: #f6f7f7;
+	border: 1px solid #e2e4e7;
+	border-radius: 4px;
+	display: inline-block;
+}
+
+/* Logs page */
+.prodigi-log-dir {
+	display: inline-block;
+	min-width: 34px;
+	text-align: center;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #fff;
+}
+.prodigi-log-out { background: #2271b1; }
+.prodigi-log-in  { background: #674bb5; }
+.prodigi-log-ok  { color: #1a7f37; font-weight: 700; }
+.prodigi-log-err { color: #b32d2e; font-weight: 700; }
+.prodigi-log-detail { margin-top: 4px; }
+.prodigi-log-detail summary { cursor: pointer; color: #2271b1; }
+.prodigi-log-detail pre {
+	max-height: 320px;
+	overflow: auto;
+	background: #1d2327;
+	color: #e6e6e6;
+	padding: 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+.prodigi-logs td { vertical-align: top; }
